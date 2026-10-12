@@ -66,6 +66,9 @@ const translations: Record<Lang, Record<string, string>> = {
     "slide45.title": "《黑白清道夫》",
     "slide45.subtitle": "Netflix 原創影集",
     "slide45.category": "後期檔案管理 / 影音同步工程",
+    "slide46.title": "你看到的是同一部電影嗎？",
+    "slide46.subtitle": "燈泡與雷射 - 電影放映的光影變化",
+    "slide46.category": "影院技術講座",
 
     // Latest Section
 "latest.sectionLabel": "Latest Release",
@@ -362,6 +365,9 @@ const translations: Record<Lang, Record<string, string>> = {
     "slide45.title": "The Fixers",
     "slide45.subtitle": "Netflix Original Series",
     "slide45.category": "Post-Production Data Mgmt / A/V Sync",
+    "slide46.title": "Are You Seeing the Same Movie?",
+    "slide46.subtitle": "Lamp vs Laser — Light & Shadow in Cinema Projection",
+    "slide46.category": "Cinema Technology Talks",
 
     // Latest Section
     "latest.sectionLabel": "Latest Release",

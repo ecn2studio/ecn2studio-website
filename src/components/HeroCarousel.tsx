@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
@@ -11,9 +11,18 @@ interface Slide {
   subtitleKey: string;
   categoryKey: string;
   image: string;
+  hideOverlay?: boolean;
 }
 
 const slides: Slide[] = [
+  {
+    id: 46,
+    titleKey: "slide46.title",
+    subtitleKey: "slide46.subtitle",
+    categoryKey: "slide46.category",
+    image: "/images/講座海報1104.png",
+    hideOverlay: true,
+  },
   {
     id: 45,
     titleKey: "slide45.title",
@@ -81,14 +90,8 @@ export default function HeroCarousel() {
     [isLocked]
   );
 
-  const next = useCallback(() => {
-    goTo((current + 1) % slides.length);
-  }, [current, goTo]);
-
-  useEffect(() => {
-    const timer = setInterval(next, 5000);
-    return () => clearInterval(timer);
-  }, [next]);
+  const currentSlide = slides[current];
+  const showOverlay = !currentSlide.hideOverlay;
 
   return (
     <section id="hero" className="relative w-full h-screen overflow-hidden bg-dark-900">
@@ -106,53 +109,61 @@ export default function HeroCarousel() {
             src={slide.image}
             alt={t(slide.titleKey)}
             fill
-            className="object-cover object-top"
+            className={
+              slide.hideOverlay
+                ? "object-contain object-center bg-dark-900"
+                : "object-cover object-top"
+            }
             priority={index === 0}
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/20 to-transparent" />
+          {!slide.hideOverlay && (
+            <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/20 to-transparent" />
+          )}
         </div>
       ))}
 
       {/* Content */}
-      <div className="relative h-full flex items-end pb-24 sm:pb-32 md:pb-40 section-padding">
-        <div
-          className={`max-w-4xl ${
-            textVisible
-              ? "opacity-100 translate-y-0 transition-all duration-700 ease-out"
-              : "opacity-0 translate-y-8"
-          }`}
-        >
-          <span className="text-white/60 text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.3em] mb-1 block">
-            {t("hero.production")}
-          </span>
-          <span className="text-accent text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.3em] mb-3 sm:mb-4 block">
-            {t(slides[current].categoryKey)}
-          </span>
-          <h1 className={`font-black leading-[0.95] tracking-tight mb-2 ${
-            lang === "en"
-              ? "text-2xl sm:text-3xl md:text-5xl lg:text-6xl"
-              : "text-3xl sm:text-4xl md:text-7xl lg:text-8xl"
-          }`}>
-            {t(slides[current].subtitleKey)}
-          </h1>
-          <h1 className={`font-black leading-[0.95] tracking-tight text-accent ${
-            lang === "en"
-              ? "text-2xl sm:text-3xl md:text-5xl lg:text-6xl"
-              : "text-3xl sm:text-4xl md:text-7xl lg:text-8xl"
-          }`}>
-            {t(slides[current].titleKey)}
-          </h1>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8">
-            <Link href="/latest" className="btn-primary text-center">
-              {t("hero.learnMore")}
-            </Link>
-            <a href="mailto:ecn2studio@gmail.com" className="btn-outline text-center">
-              {t("hero.contactUs")}
-            </a>
+      {showOverlay && (
+        <div className="relative h-full flex items-end pb-24 sm:pb-32 md:pb-40 section-padding">
+          <div
+            className={`max-w-4xl ${
+              textVisible
+                ? "opacity-100 translate-y-0 transition-all duration-700 ease-out"
+                : "opacity-0 translate-y-8"
+            }`}
+          >
+            <span className="text-white/60 text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.3em] mb-1 block">
+              {t("hero.production")}
+            </span>
+            <span className="text-accent text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.3em] mb-3 sm:mb-4 block">
+              {t(currentSlide.categoryKey)}
+            </span>
+            <h1 className={`font-black leading-[0.95] tracking-tight mb-2 ${
+              lang === "en"
+                ? "text-2xl sm:text-3xl md:text-5xl lg:text-6xl"
+                : "text-3xl sm:text-4xl md:text-7xl lg:text-8xl"
+            }`}>
+              {t(currentSlide.subtitleKey)}
+            </h1>
+            <h1 className={`font-black leading-[0.95] tracking-tight text-accent ${
+              lang === "en"
+                ? "text-2xl sm:text-3xl md:text-5xl lg:text-6xl"
+                : "text-3xl sm:text-4xl md:text-7xl lg:text-8xl"
+            }`}>
+              {t(currentSlide.titleKey)}
+            </h1>
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8">
+              <Link href="/latest" className="btn-primary text-center">
+                {t("hero.learnMore")}
+              </Link>
+              <a href="mailto:ecn2studio@gmail.com" className="btn-outline text-center">
+                {t("hero.contactUs")}
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Slide Indicators */}
       <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2 sm:gap-3 z-10">
