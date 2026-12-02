@@ -16,14 +16,6 @@ interface Slide {
 
 const slides: Slide[] = [
   {
-    id: 46,
-    titleKey: "slide46.title",
-    subtitleKey: "slide46.subtitle",
-    categoryKey: "slide46.category",
-    image: "/images/講座海報1104.png",
-    hideOverlay: true,
-  },
-  {
     id: 45,
     titleKey: "slide45.title",
     subtitleKey: "slide45.subtitle",
