@@ -16,6 +16,14 @@ interface Project {
 
 const projects: Project[] = [
   {
+    id: 46,
+    titleKey: "project46.title",
+    categoryKey: "project46.category",
+    servicesKey: "project46.services",
+    year: "2026",
+    image: "/images/急診室的奇蹟海報.jpg",
+  },
+  {
     id: 45,
     titleKey: "project45.title",
     categoryKey: "project45.category",

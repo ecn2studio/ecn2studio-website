@@ -66,6 +66,9 @@ const translations: Record<Lang, Record<string, string>> = {
     "slide45.title": "《黑白清道夫》",
     "slide45.subtitle": "Netflix 原創影集",
     "slide45.category": "後期檔案管理 / 影音同步工程",
+    "slide46.title": "《急診室的奇蹟》",
+    "slide46.subtitle": "Netflix 原創影集",
+    "slide46.category": "現場檔案管理 / 後期影像全流程",
 
     // Latest Section
 "latest.sectionLabel": "Latest Release",
@@ -208,6 +211,9 @@ const translations: Record<Lang, Record<string, string>> = {
     "project45.title": "《黑白清道夫》",
     "project45.category": "Netflix 原創影集",
     "project45.services": "後期檔案管理 / 影音同步工程",
+    "project46.title": "《急診室的奇蹟》",
+    "project46.category": "Netflix 原創影集",
+    "project46.services": "現場檔案管理 / 後期影像全流程",
 
     // Services
     "service1.title": "現場檔案管理",
@@ -362,6 +368,9 @@ const translations: Record<Lang, Record<string, string>> = {
     "slide45.title": "The Fixers",
     "slide45.subtitle": "Netflix Original Series",
     "slide45.category": "Post-Production Data Mgmt / A/V Sync",
+    "slide46.title": "Miracles of the ER",
+    "slide46.subtitle": "Netflix Original Series",
+    "slide46.category": "On-Set Data Mgmt / Full Post Pipeline",
 
     // Latest Section
     "latest.sectionLabel": "Latest Release",
@@ -504,6 +513,9 @@ const translations: Record<Lang, Record<string, string>> = {
     "project45.title": "The Fixers",
     "project45.category": "Netflix Original Series",
     "project45.services": "Post-Production Data Mgmt / A/V Sync",
+    "project46.title": "Miracles of the ER",
+    "project46.category": "Netflix Original Series",
+    "project46.services": "On-Set Data Mgmt / Full Post Pipeline",
 
     // Services
     "service1.title": "On-Set Data Management",

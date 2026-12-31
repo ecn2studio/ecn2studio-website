@@ -16,6 +16,13 @@ interface Slide {
 
 const slides: Slide[] = [
   {
+    id: 46,
+    titleKey: "slide46.title",
+    subtitleKey: "slide46.subtitle",
+    categoryKey: "slide46.category",
+    image: "/images/急診室的奇蹟幻燈片.jpg",
+  },
+  {
     id: 45,
     titleKey: "slide45.title",
     subtitleKey: "slide45.subtitle",
@@ -49,13 +56,6 @@ const slides: Slide[] = [
     subtitleKey: "slide42.subtitle",
     categoryKey: "slide42.category",
     image: "/images/失樂園幻燈片.jpg",
-  },
-  {
-    id: 39,
-    titleKey: "slide39.title",
-    subtitleKey: "slide39.subtitle",
-    categoryKey: "slide39.category",
-    image: "/images/乩身幻燈片.jpeg",
   },
 ];
 
